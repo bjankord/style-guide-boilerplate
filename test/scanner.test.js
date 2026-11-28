@@ -44,9 +44,9 @@ describe('parseName', () => {
 })
 
 describe('titleFromName', () => {
-  it('turns file names into sentence-case titles', () => {
-    expect(titleFromName('form-buttons')).toBe('Form buttons')
-    expect(titleFromName('form_fields--default')).toBe('Form fields default')
+  it('turns file names into title-case titles', () => {
+    expect(titleFromName('form-buttons')).toBe('Form Buttons')
+    expect(titleFromName('form_fields--default')).toBe('Form Fields Default')
   })
 })
 
@@ -73,12 +73,12 @@ describe('scanContent', () => {
   it('builds the fixture tree in display order', async () => {
     const tree = await scanContent(FIXTURE)
     expect(outline(tree.sections)).toEqual([
-      { 'Getting started': [] },
+      { 'Getting Started': [] },
       { Colors: ['Brand', 'Neutrals'] },
       { Fonts: [] },
       { Spacing: [] },
       { Guidelines: ['Writing'] },
-      { Base: ['Entities', { Headings: ['Sizes', 'With links'] }, 'Lists'] },
+      { Base: ['Entities', { Headings: ['Sizes', 'With Links'] }, 'Lists'] },
       { Components: ['Button styles', 'Alerts'] },
     ])
     expect(tree.warnings).toEqual([])
@@ -236,7 +236,7 @@ describe('scanContent', () => {
       const headings = sectionById(tree, 'base').patterns[1]
       expect(headings.variants).toMatchObject([
         { title: 'Sizes', order: 1, doc: 'All heading levels, largest first.' },
-        { title: 'With links', order: 2, doc: null, docFile: null },
+        { title: 'With Links', order: 2, doc: null, docFile: null },
       ])
       expect(headings.variants[1].htmlFile).toMatch(/02-with-links[\\/]with-links\.html$/)
     })
@@ -275,11 +275,10 @@ describe('scanContent', () => {
         'base/buttons/ok/deeper/b.html': '',
         'base/buttons/two-examples/a.html': '',
         'base/buttons/two-examples/b.html': '',
-        'base/buttons/empty/notes.txt': '',
+        'base/buttons/ok/assets/icon.svg': '',
       })
       const tree = await scanContent(dir)
       expect(tree.warnings).toEqual([
-        'Ignoring "base/buttons/empty": it has no .html, .md or .mdx file.',
         `Ignoring "base/buttons/ok/deeper": variant folders can't contain folders.`,
         'Ignoring "base/buttons/two-examples": a variant folder holds one .html file and one .md or .mdx file at most.',
       ])
@@ -298,9 +297,24 @@ describe('scanContent', () => {
     expect(tree.sections[0].patterns.map((pattern) => pattern.id)).toEqual([
       'base-card',
       'base-card-2',
-      'base-notes',
     ])
-    expect(tree.sections[0].patterns[2].variants).toEqual([])
+  })
+
+  it('leaves out folders with no .html, .md or .mdx file in them', async () => {
+    const dir = await makeContent({
+      'scss/_tokens.scss': '$red: red;',
+      'scss/partials/_buttons.scss': '',
+      'js/main.js': '',
+      'base/styles/buttons.css': '',
+      'base/card/a.html': '<p>card</p>',
+      'base/card/assets/card.css': '',
+      'base/intro/index.md': '---\ntitle: Intro\n---',
+      'docs-only/index.md': 'Section doc',
+    })
+    const tree = await scanContent(dir)
+    expect(outline(tree.sections)).toEqual([{ Base: ['Card', 'Intro'] }, { 'Docs Only': [] }])
+    expect(tree.sections[0].patterns[0].variants).toHaveLength(1)
+    expect(tree.warnings).toEqual([])
   })
 
   it("avoids the guide's own ids and falls back when a name has no slug", async () => {

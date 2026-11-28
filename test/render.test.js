@@ -120,7 +120,7 @@ describe('renderPage', () => {
       slice(html, `<article class="sg-pattern" id="${id}">`, '</article>')
 
     expect(pattern('base-headings').match(/sg-variant-title/g)).toHaveLength(2)
-    expect(pattern('base-headings')).toContain('<h4 class="sg-title sg-variant-title">With links</h4>')
+    expect(pattern('base-headings')).toContain('<h4 class="sg-title sg-variant-title">With Links</h4>')
     expect(pattern('base-lists')).not.toContain('sg-variant')
   })
 
@@ -192,19 +192,19 @@ describe('renderPage', () => {
         expect(part).toContain(`id="${id}" list="sg-search-list"`)
       }
       expect(html.match(/<datalist id="sg-search-list">/g)).toHaveLength(1)
-      expect(html).toContain('<option value="With links" data-sg-target="base-headings-with-links"></option>')
+      expect(html).toContain('<option value="With Links" data-sg-target="base-headings-with-links"></option>')
     })
 
     it('lists nav items in nav order, following nav.depth', async () => {
       const tree = await scanContent(FIXTURE)
       const all = searchEntries(tree, resolveOptions({}))
       expect(all.map((entry) => entry.value)).toEqual([
-        'Getting started',
+        'Getting Started',
         'Colors', 'Brand', 'Neutrals',
         'Fonts',
         'Spacing',
         'Guidelines', 'Writing',
-        'Base', 'Entities', 'Headings', 'Sizes', 'With links', 'Lists',
+        'Base', 'Entities', 'Headings', 'Sizes', 'With Links', 'Lists',
         'Components', 'Button styles', 'Alerts',
       ])
       expect(searchEntries(tree, resolveOptions({ nav: { depth: 1 } })).map((entry) => entry.id)).toEqual([

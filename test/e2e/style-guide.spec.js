@@ -14,12 +14,12 @@ test('renders the guide with the project CSS and script', async ({ page }) => {
   await expect(page).toHaveTitle('Style Guide Boilerplate')
   await expect(page.locator('.sg-brand')).toHaveText('Style Guide Boilerplate')
   await expect(page.getByRole('navigation', { name: 'Style guide' }).getByRole('link')).toHaveText([
-    'Getting started',
+    'Getting Started',
     'Colors', 'Brand', 'Neutrals',
     'Fonts',
     'Spacing',
     'Guidelines', 'Writing',
-    'Base', 'Entities', 'Headings', 'Sizes', 'With links', 'Lists',
+    'Base', 'Entities', 'Headings', 'Sizes', 'With Links', 'Lists',
     'Components', 'Button styles', 'Alerts',
   ])
   await expect(page.locator('#components-buttons .sg-preview button')).toHaveCSS(
@@ -57,7 +57,7 @@ test('searches from the header on wide screens', async ({ page }) => {
   await expect(search).toBeVisible()
   await expect(page.locator('#sg-search-sidebar')).toBeHidden()
 
-  await search.fill('With links')
+  await search.fill('With Links')
   await search.press('Enter')
   await expect(page).toHaveURL(/#base-headings-with-links$/)
   await expect(page.locator('#base-headings-with-links')).toBeFocused()

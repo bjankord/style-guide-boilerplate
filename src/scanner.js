@@ -98,13 +98,16 @@ export function parseName(name) {
 }
 
 /**
- * `form-buttons` → `Form buttons`.
+ * `form-buttons` → `Form Buttons`.
  *
  * @param {string} name
  */
 export function titleFromName(name) {
-  const words = name.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim()
-  return words.charAt(0).toUpperCase() + words.slice(1)
+  return name
+    .replace(/[-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/(^|\s)(\S)/g, (_, space, char) => space + char.toUpperCase())
 }
 
 /** @param {string} name */
@@ -159,6 +162,23 @@ async function readFolder(folder) {
     if (/** @type {NodeJS.ErrnoException} */ (error).code === 'ENOENT') return []
     throw error
   }
+}
+
+/**
+ * Whether a folder holds an `.html`, `.md` or `.mdx` file at any depth.
+ * Folders without one (CSS, Sass, scripts, images and so on) are left out of
+ * the guide.
+ *
+ * @param {string} folder
+ * @returns {Promise<boolean>}
+ */
+async function hasContent(folder) {
+  const entries = await readFolder(folder)
+  if (entries.some((e) => e.isFile() && isExample(e.name))) return true
+  for (const entry of entries) {
+    if (entry.isDirectory() && (await hasContent(path.join(folder, entry.name)))) return true
+  }
+  return false
 }
 
 /**
@@ -281,21 +301,19 @@ async function readVariantFolder(folder, ctx) {
   const files = entries.filter((e) => e.isFile()).map((e) => path.join(folder, e.name))
 
   for (const entry of entries.filter((e) => e.isDirectory())) {
-    ctx.warnings.push(
-      `Ignoring "${ctx.relative(path.join(folder, entry.name))}": variant folders can't contain folders.`,
-    )
+    const sub = path.join(folder, entry.name)
+    if (!(await hasContent(sub))) continue
+    ctx.warnings.push(`Ignoring "${ctx.relative(sub)}": variant folders can't contain folders.`)
   }
 
   const html = files.filter((file) => extensionOf(file) === '.html')
   const docs = files.filter((file) => isDoc(file))
+  // A folder of assets (CSS, scripts, images) rather than an example.
+  if (!html.length && !docs.length) return null
   if (html.length > 1 || docs.length > 1) {
     ctx.warnings.push(
       `Ignoring "${where}": a variant folder holds one .html file and one .md or .mdx file at most.`,
     )
-    return null
-  }
-  if (!html.length && !docs.length) {
-    ctx.warnings.push(`Ignoring "${where}": it has no .html, .md or .mdx file.`)
     return null
   }
   return readVariant(path.basename(folder), { html: html[0], doc: docs[0] })
@@ -334,7 +352,9 @@ function warnStrayFiles(folder, entries, ctx, where) {
  *   or pattern folder, and its front matter can set the folder's `title` and
  *   `order`.
  *
- * Example files anywhere else are skipped with a warning.
+ * Example files anywhere else are skipped with a warning. Folders with no
+ * `.html`, `.md` or `.mdx` file in them (say, a folder of Sass partials or
+ * scripts) are left out without one.
  *
  * @param {string} dir Absolute path to the content folder.
  * @returns {Promise<ContentTree>}
@@ -348,7 +368,7 @@ export async function scanContent(dir) {
 
   /**
    * @param {string} folder
-   * @returns {Promise<Found>}
+   * @returns {Promise<Found | null>} `null` when it has no doc and no variants.
    */
   async function scanPattern(folder) {
     const entries = await readFolder(folder)
@@ -361,19 +381,21 @@ export async function scanContent(dir) {
         .filter((e) => e.isDirectory())
         .map((e) => readVariantFolder(path.join(folder, e.name), ctx)),
     )
+    const children = [
+      ...(await readVariants(folder, entries, ctx)),
+      ...folders.filter((found) => found !== null),
+    ]
+    if (!docs.docFile && !children.length) return null
     return {
       node: { type: 'pattern', id: '', title, order, ...docs, variants: [] },
       slug,
-      children: [
-        ...(await readVariants(folder, entries, ctx)),
-        ...folders.filter((found) => found !== null),
-      ],
+      children,
     }
   }
 
   /**
    * @param {string} folder
-   * @returns {Promise<Found>}
+   * @returns {Promise<Found | null>} `null` when it has no doc and no patterns.
    */
   async function scanSection(folder) {
     const entries = await readFolder(folder)
@@ -382,18 +404,22 @@ export async function scanContent(dir) {
 
     warnStrayFiles(folder, entries, ctx, 'section')
     const folders = entries.filter((e) => e.isDirectory())
+    const patterns = await Promise.all(folders.map((e) => scanPattern(path.join(folder, e.name))))
+    const children = patterns.filter((found) => found !== null)
+    if (!docs.docFile && !children.length) return null
     return {
       node: { type: 'section', id: '', title, order, ...docs, patterns: [] },
       slug,
-      children: await Promise.all(folders.map((e) => scanPattern(path.join(folder, e.name)))),
+      children,
     }
   }
 
   const entries = await readFolder(dir)
   warnStrayFiles(dir, entries, ctx, 'root')
-  const top = await Promise.all(
+  const sectionsFound = await Promise.all(
     entries.filter((e) => e.isDirectory()).map((e) => scanSection(path.join(dir, e.name))),
   )
+  const top = sectionsFound.filter((found) => found !== null)
 
   /** @type {Set<string>} */
   // Ids the guide's own markup uses; content ids must never collide with these.
