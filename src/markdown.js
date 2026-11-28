@@ -2,7 +2,8 @@ import MarkdownIt from 'markdown-it'
 import { bundledLanguages, createHighlighter } from 'shiki'
 import { renderToString } from './jsx-runtime.js'
 
-const THEMES = { light: 'github-light', dark: 'github-dark' }
+/** Shiki themes for light and dark mode, shared with MDX. */
+export const THEMES = { light: 'github-light-default', dark: 'github-dark-default' }
 
 /** Language aliases that aren't Shiki ids. */
 const ALIASES = /** @type {Record<string, string>} */ ({ htm: 'html', markup: 'html', sh: 'bash', shell: 'bash' })

@@ -5,6 +5,7 @@ import rehypeShikiFromHighlighter from '@shikijs/rehype/core'
 import remarkFrontmatter from 'remark-frontmatter'
 import { createHighlighter } from 'shiki'
 import { createServer, normalizePath } from 'vite'
+import { THEMES } from './markdown.js'
 
 const SRC_DIR = path.dirname(fileURLToPath(import.meta.url))
 const PACKAGE = '@bjankord/style-guide-boilerplate'
@@ -38,7 +39,7 @@ export function mdxPlugin() {
     enforce: 'pre',
     async transform(code, id) {
       if (!id.split('?')[0].endsWith('.mdx')) return
-      highlighter ??= createHighlighter({ themes: ['github-light', 'github-dark'], langs: [] })
+      highlighter ??= createHighlighter({ themes: Object.values(THEMES), langs: [] })
       const compiled = await compile(code, {
         jsxImportSource: PACKAGE,
         development: false,
@@ -47,7 +48,7 @@ export function mdxPlugin() {
           rehypeShikiFromHighlighter,
           await highlighter,
           {
-            themes: { light: 'github-light', dark: 'github-dark' },
+            themes: THEMES,
             defaultColor: false,
             lazy: true,
             fallbackLanguage: 'text',
