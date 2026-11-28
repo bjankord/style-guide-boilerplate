@@ -179,7 +179,7 @@
 }
 
 .sg-nav-list li {
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.5rem;
   padding: 0;
 }
 
@@ -457,4 +457,3 @@
     color: var(--shiki-dark);
   }
 }
-

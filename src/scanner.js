@@ -7,7 +7,7 @@ import matter from 'gray-matter'
  *
  * @typedef {object} Variant
  * @property {'variant'} type
- * @property {string} id      Unique anchor id, e.g. `sg-base-headings-sizes`.
+ * @property {string} id      Unique anchor id, e.g. `base-headings-sizes`.
  * @property {string} title
  * @property {number | undefined} order
  * @property {string | null} html    Example markup, or `null` for a doc-only variant.
@@ -396,7 +396,15 @@ export async function scanContent(dir) {
   )
 
   /** @type {Set<string>} */
-  const usedIds = new Set(['sg-top', 'sg-main', 'sg-nav'])
+  // Ids the guide's own markup uses; content ids must never collide with these.
+  const usedIds = new Set([
+    'sg-top',
+    'sg-main',
+    'sg-nav',
+    'sg-search-header',
+    'sg-search-sidebar',
+    'sg-search-list',
+  ])
 
   /**
    * Sorts each level, then assigns ids in display order so duplicates get
@@ -410,7 +418,7 @@ export async function scanContent(dir) {
     found.sort((a, b) => compareEntries(a.node, b.node))
     for (const { node, slug, children } of found) {
       const slugs = [...parentSlugs, slug]
-      const base = ['sg', ...slugs.filter(Boolean)].join('-')
+      const base = slugs.filter(Boolean).join('-') || node.type
       let id = base
       for (let i = 2; usedIds.has(id); i++) id = `${base}-${i}`
       usedIds.add(id)

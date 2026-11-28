@@ -13,6 +13,7 @@ final version is tagged `v3-final`.
 * Added a section → pattern → variant content layout, with `index.md` docs for section and pattern folders
 * Added number prefixes and front matter (`title`, `order`) for ordering and titles
 * Added a `nav.depth` option to control how deep the sidebar goes
+* Changed page anchors to drop the `sg-` prefix (`#base-headings`, not `#sg-base-headings`)
 * Added build-time syntax highlighting with Shiki, with light and dark themes
 * Added a Copy button using the Clipboard API
 * Added a static search of the nav items, using a native `<datalist>`

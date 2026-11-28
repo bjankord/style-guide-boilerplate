@@ -86,28 +86,28 @@ describe('scanContent', () => {
 
   it('reads section and pattern docs from index.md', async () => {
     const tree = await scanContent(FIXTURE)
-    const base = sectionById(tree, 'sg-base')
+    const base = sectionById(tree, 'base')
     const headings = base.patterns[1]
 
     expect(base).toMatchObject({
-      id: 'sg-base',
+      id: 'base',
       doc: "Plain HTML elements, styled by the project's base CSS.",
     })
-    expect(headings).toMatchObject({ id: 'sg-base-headings', doc: 'Use one `h1` per page.' })
+    expect(headings).toMatchObject({ id: 'base-headings', doc: 'Use one `h1` per page.' })
     expect(headings.variants[0]).toMatchObject({
-      id: 'sg-base-headings-sizes',
+      id: 'base-headings-sizes',
       html: '<h1>Heading 1</h1>\n<h2>Heading 2</h2>',
       doc: 'All heading levels, largest first.',
     })
     expect(headings.variants[0].docFile).toMatch(/01-sizes[\\/]index\.md$/)
-    expect(headings.variants[1]).toMatchObject({ id: 'sg-base-headings-with-links', doc: null })
+    expect(headings.variants[1]).toMatchObject({ id: 'base-headings-with-links', doc: null })
   })
 
   it('reads a pattern folder with a single example file', async () => {
     const tree = await scanContent(FIXTURE)
-    expect(sectionById(tree, 'sg-base').patterns[0]).toMatchObject({
+    expect(sectionById(tree, 'base').patterns[0]).toMatchObject({
       type: 'pattern',
-      id: 'sg-base-entities',
+      id: 'base-entities',
       title: 'Entities',
       doc: null,
       variants: [{ html: '<p>Fish &amp; chips &lt;3</p>' }],
@@ -116,7 +116,7 @@ describe('scanContent', () => {
 
   it('keeps a doc-only variant', async () => {
     const tree = await scanContent(FIXTURE)
-    expect(sectionById(tree, 'sg-guidelines').patterns[0].variants).toMatchObject([
+    expect(sectionById(tree, 'guidelines').patterns[0].variants).toMatchObject([
       { html: null, doc: 'Write in plain language.' },
     ])
   })
@@ -185,11 +185,11 @@ describe('scanContent', () => {
   describe('MDX docs', () => {
     it('reads .mdx docs from the fixture', async () => {
       const tree = await scanContent(FIXTURE)
-      const [brand, neutrals] = sectionById(tree, 'sg-colors').patterns
+      const [brand, neutrals] = sectionById(tree, 'colors').patterns
       expect(brand.docFile).toMatch(/brand[\\/]index\.mdx$/)
       expect(brand.doc).toContain("import brand from '../../../tokens/brand.json'")
       expect(neutrals.docFile).toMatch(/neutrals[\\/]index\.mdx$/)
-      expect(sectionById(tree, 'sg-spacing').docFile).toMatch(/04-spacing[\\/]index\.mdx$/)
+      expect(sectionById(tree, 'spacing').docFile).toMatch(/04-spacing[\\/]index\.mdx$/)
     })
 
     it('accepts .mdx wherever .md works, with front matter', async () => {
@@ -233,7 +233,7 @@ describe('scanContent', () => {
   describe('variant folders', () => {
     it('reads the fixture variant folders with their docs', async () => {
       const tree = await scanContent(FIXTURE)
-      const headings = sectionById(tree, 'sg-base').patterns[1]
+      const headings = sectionById(tree, 'base').patterns[1]
       expect(headings.variants).toMatchObject([
         { title: 'Sizes', order: 1, doc: 'All heading levels, largest first.' },
         { title: 'With links', order: 2, doc: null, docFile: null },
@@ -250,13 +250,13 @@ describe('scanContent', () => {
         'base/buttons/02-secondary/index.html': '<button>Secondary</button>',
       })
       const tree = await scanContent(dir)
-      const buttons = sectionById(tree, 'sg-base').patterns[0]
+      const buttons = sectionById(tree, 'base').patterns[0]
 
       expect(buttons.doc).toBe('Buttons docs')
       expect(buttons.variants).toMatchObject([
-        { id: 'sg-base-buttons-primary', title: 'Primary button', html: '<button>Primary</button>', doc: 'Use once per view.' },
-        { id: 'sg-base-buttons-secondary', title: 'Secondary', html: '<button>Secondary</button>' },
-        { id: 'sg-base-buttons-ghost', title: 'Ghost' },
+        { id: 'base-buttons-primary', title: 'Primary button', html: '<button>Primary</button>', doc: 'Use once per view.' },
+        { id: 'base-buttons-secondary', title: 'Secondary', html: '<button>Secondary</button>' },
+        { id: 'base-buttons-ghost', title: 'Ghost' },
       ])
       expect(tree.warnings).toEqual([])
     })
@@ -264,7 +264,7 @@ describe('scanContent', () => {
     it('treats a folder with only a .md file as a doc-only variant', async () => {
       const dir = await makeContent({ 'base/voice/01-tone/index.md': 'Be friendly.' })
       const tree = await scanContent(dir)
-      expect(sectionById(tree, 'sg-base').patterns[0].variants).toMatchObject([
+      expect(sectionById(tree, 'base').patterns[0].variants).toMatchObject([
         { title: 'Tone', html: null, doc: 'Be friendly.' },
       ])
     })
@@ -296,11 +296,20 @@ describe('scanContent', () => {
     })
     const tree = await scanContent(dir)
     expect(tree.sections[0].patterns.map((pattern) => pattern.id)).toEqual([
-      'sg-base-card',
-      'sg-base-card-2',
-      'sg-base-notes',
+      'base-card',
+      'base-card-2',
+      'base-notes',
     ])
     expect(tree.sections[0].patterns[2].variants).toEqual([])
+  })
+
+  it("avoids the guide's own ids and falls back when a name has no slug", async () => {
+    const dir = await makeContent({
+      'sg-top/a/a.html': '<p>1</p>',
+      '日本/a/a.html': '<p>2</p>',
+    })
+    const tree = await scanContent(dir)
+    expect(tree.sections.map((section) => section.id).sort()).toEqual(['section', 'sg-top-2'])
   })
 
   it('normalizes line endings and drops trailing whitespace', async () => {
