@@ -12,7 +12,10 @@ final version is tagged `v3-final`.
 * Removed the built-in color and font sections; projects now render their design tokens however they like
 * Added a section → pattern → variant content layout, with `index.md` docs for section and pattern folders
 * Added number prefixes and front matter (`title`, `order`) for ordering and titles
+* Titles from file and folder names are title case (`spacing-utilities` → "Spacing Utilities")
 * Added a `nav.depth` option to control how deep the sidebar goes
+* Folders with no `.html`, `.md` or `.mdx` file in them are left out of the guide, so assets like Sass, scripts and images can live alongside content
+* Changed page anchors to drop the `sg-` prefix (`#base-headings`, not `#sg-base-headings`)
 * Added build-time syntax highlighting with Shiki, with light and dark themes
 * Added a Copy button using the Clipboard API
 * Added a static search of the nav items, using a native `<datalist>`

@@ -14,19 +14,19 @@ test('renders the guide with the project CSS and script', async ({ page }) => {
   await expect(page).toHaveTitle('Style Guide Boilerplate')
   await expect(page.locator('.sg-brand')).toHaveText('Style Guide Boilerplate')
   await expect(page.getByRole('navigation', { name: 'Style guide' }).getByRole('link')).toHaveText([
-    'Getting started',
+    'Getting Started',
     'Colors', 'Brand', 'Neutrals',
     'Fonts',
     'Spacing',
     'Guidelines', 'Writing',
-    'Base', 'Entities', 'Headings', 'Sizes', 'With links', 'Lists',
+    'Base', 'Entities', 'Headings', 'Sizes', 'With Links', 'Lists',
     'Components', 'Button styles', 'Alerts',
   ])
-  await expect(page.locator('#sg-components-buttons .sg-preview button')).toHaveCSS(
+  await expect(page.locator('#components-buttons .sg-preview button')).toHaveCSS(
     'background-color',
     'rgb(26, 188, 156)',
   )
-  await expect(page.locator('#sg-colors-brand .swatch-color').first()).toHaveCSS(
+  await expect(page.locator('#colors-brand .swatch-color').first()).toHaveCSS(
     'background-color',
     'rgb(26, 188, 156)',
   )
@@ -37,7 +37,7 @@ test('copies an example source to the clipboard', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/')
 
-  const example = page.locator('#sg-base-entities')
+  const example = page.locator('#base-entities')
   await example.getByText('View source').click()
   // Locate by attribute: the button's accessible name changes to "Copied".
   const copy = example.locator('[data-sg-copy]')
@@ -57,17 +57,17 @@ test('searches from the header on wide screens', async ({ page }) => {
   await expect(search).toBeVisible()
   await expect(page.locator('#sg-search-sidebar')).toBeHidden()
 
-  await search.fill('With links')
+  await search.fill('With Links')
   await search.press('Enter')
-  await expect(page).toHaveURL(/#sg-base-headings-with-links$/)
-  await expect(page.locator('#sg-base-headings-with-links')).toBeFocused()
-  await expect(page.locator('#sg-base-headings-with-links')).toBeInViewport()
+  await expect(page).toHaveURL(/#base-headings-with-links$/)
+  await expect(page.locator('#base-headings-with-links')).toBeFocused()
+  await expect(page.locator('#base-headings-with-links')).toBeInViewport()
   await expect(search).toHaveValue('')
 
   // A partial match jumps to the first suggestion containing it.
   await search.fill('neutr')
   await search.press('Enter')
-  await expect(page).toHaveURL(/#sg-colors-neutrals$/)
+  await expect(page).toHaveURL(/#colors-neutrals$/)
 
   // Picking a <datalist> suggestion fires a plain input event, with no typing
   // inputType, and jumps right away without Enter.
@@ -75,12 +75,12 @@ test('searches from the header on wide screens', async ({ page }) => {
     /** @type {HTMLInputElement} */ (input).value = 'Sizes'
     input.dispatchEvent(new Event('input', { bubbles: true }))
   })
-  await expect(page).toHaveURL(/#sg-base-headings-sizes$/)
+  await expect(page).toHaveURL(/#base-headings-sizes$/)
 
   await search.fill('nothing like this')
   await search.press('Enter')
   await expect(search).toHaveAttribute('aria-invalid', 'true')
-  await expect(page).toHaveURL(/#sg-base-headings-sizes$/)
+  await expect(page).toHaveURL(/#base-headings-sizes$/)
 })
 
 test('searches from the sidebar on small screens and closes the nav', async ({ page }) => {
@@ -95,9 +95,9 @@ test('searches from the sidebar on small screens and closes the nav', async ({ p
   await search.fill('alerts')
   await search.press('Enter')
 
-  await expect(page).toHaveURL(/#sg-components-alerts$/)
+  await expect(page).toHaveURL(/#components-alerts$/)
   await expect(page.locator('#sg-nav')).toBeHidden()
-  await expect(page.locator('#sg-components-alerts')).toBeInViewport()
+  await expect(page.locator('#components-alerts')).toBeInViewport()
 })
 
 test('opens and closes the nav on small screens', async ({ page }) => {
@@ -124,7 +124,7 @@ test('hot reloads project CSS without reloading the page', async ({ page }) => {
 
     await writeFile(CSS_FILE, original.replace('rgb(26, 188, 156)', 'rgb(231, 76, 60)'))
 
-    await expect(page.locator('#sg-colors-brand .swatch-color').first()).toHaveCSS(
+    await expect(page.locator('#colors-brand .swatch-color').first()).toHaveCSS(
       'background-color',
       'rgb(231, 76, 60)',
     )
@@ -144,7 +144,7 @@ test('reloads the page when content changes', async ({ page }) => {
     await mkdir(path.dirname(NEW_EXAMPLE), { recursive: true })
     await writeFile(NEW_EXAMPLE, '<div class="card">A card</div>\n')
 
-    await expect(page.locator('#sg-components-cards')).toContainText('A card')
+    await expect(page.locator('#components-cards')).toContainText('A card')
     expect(await page.evaluate(() => window.notReloaded)).toBeUndefined()
   } finally {
     await rm(path.dirname(NEW_EXAMPLE), { recursive: true, force: true })
@@ -155,7 +155,7 @@ test('reloads the page when JSON imported by an MDX doc changes', async ({ page 
   const original = await readFile(NEUTRALS_FILE, 'utf8')
   try {
     await page.goto('/')
-    const names = page.locator('#sg-colors-neutrals .swatch-name')
+    const names = page.locator('#colors-neutrals .swatch-name')
     await expect(names).toHaveText(['Gray 100', 'Gray 900'])
 
     await writeFile(NEUTRALS_FILE, JSON.stringify({ 'Gray 500': '#808080' }))
@@ -170,7 +170,7 @@ test('shows edits to an MDX doc after reloading', async ({ page }) => {
   const original = await readFile(SPACING_DOC, 'utf8')
   try {
     await page.goto('/')
-    const doc = page.locator('#sg-spacing .sg-doc')
+    const doc = page.locator('#spacing .sg-doc')
     await expect(doc).toContainText('Use the spacing scale')
 
     await writeFile(SPACING_DOC, original.replace('Use the spacing scale', 'Use the updated scale'))

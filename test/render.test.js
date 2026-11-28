@@ -83,27 +83,27 @@ describe('renderPage', () => {
       const links = await navLinks(undefined)
       expect(links).toEqual(await navLinks(3))
       expect(links).toEqual([
-        'sg-getting-started',
-        'sg-colors', 'sg-colors-brand', 'sg-colors-neutrals',
-        'sg-fonts',
-        'sg-spacing',
-        'sg-guidelines', 'sg-guidelines-writing',
-        'sg-base', 'sg-base-entities',
-        'sg-base-headings', 'sg-base-headings-sizes', 'sg-base-headings-with-links',
-        'sg-base-lists',
-        'sg-components', 'sg-components-buttons', 'sg-components-alerts',
+        'getting-started',
+        'colors', 'colors-brand', 'colors-neutrals',
+        'fonts',
+        'spacing',
+        'guidelines', 'guidelines-writing',
+        'base', 'base-entities',
+        'base-headings', 'base-headings-sizes', 'base-headings-with-links',
+        'base-lists',
+        'components', 'components-buttons', 'components-alerts',
       ])
     })
 
     it('stops at patterns at depth 2', async () => {
       const links = await navLinks(2)
-      expect(links).toContain('sg-base-headings')
-      expect(links).not.toContain('sg-base-headings-sizes')
+      expect(links).toContain('base-headings')
+      expect(links).not.toContain('base-headings-sizes')
     })
 
     it('lists only sections at depth 1', async () => {
       expect(await navLinks(1)).toEqual([
-        'sg-getting-started', 'sg-colors', 'sg-fonts', 'sg-spacing', 'sg-guidelines', 'sg-base', 'sg-components',
+        'getting-started', 'colors', 'fonts', 'spacing', 'guidelines', 'base', 'components',
       ])
     })
 
@@ -119,9 +119,9 @@ describe('renderPage', () => {
     const pattern = (/** @type {string} */ id) =>
       slice(html, `<article class="sg-pattern" id="${id}">`, '</article>')
 
-    expect(pattern('sg-base-headings').match(/sg-variant-title/g)).toHaveLength(2)
-    expect(pattern('sg-base-headings')).toContain('<h4 class="sg-title sg-variant-title">With links</h4>')
-    expect(pattern('sg-base-lists')).not.toContain('sg-variant')
+    expect(pattern('base-headings').match(/sg-variant-title/g)).toHaveLength(2)
+    expect(pattern('base-headings')).toContain('<h4 class="sg-title sg-variant-title">With Links</h4>')
+    expect(pattern('base-lists')).not.toContain('sg-variant')
   })
 
   describe('MDX docs', () => {
@@ -129,18 +129,18 @@ describe('renderPage', () => {
       const tree = await scanContent(FIXTURE)
       const html = await renderPage(tree, resolveOptions({}), assets, renderer)
 
-      const brand = slice(html, '<article class="sg-pattern" id="sg-colors-brand">', '</article>')
+      const brand = slice(html, '<article class="sg-pattern" id="colors-brand">', '</article>')
       expect(brand).toContain('<p>Brand colors for actions and links.</p>')
       expect(brand).toContain('<div class="swatch-color" style="background: var(--brand)"></div>')
 
-      const neutrals = slice(html, '<article class="sg-pattern" id="sg-colors-neutrals">', '</article>')
+      const neutrals = slice(html, '<article class="sg-pattern" id="colors-neutrals">', '</article>')
       expect(neutrals).toContain('<div class="swatch-name">Gray 900</div>')
 
-      const fonts = slice(html, '<section class="sg-group" id="sg-fonts">', '</section>')
+      const fonts = slice(html, '<section class="sg-group" id="fonts">', '</section>')
       expect(fonts).toContain('<dd class="font-sample-text" style="font-family: Georgia, serif">')
       expect(fonts).toContain('style="font-family: Georgia, serif; font-weight: 700">The quick brown fox jumps over the lazy dog</dd>')
 
-      const spacing = slice(html, '<section class="sg-group" id="sg-spacing">', '</section>')
+      const spacing = slice(html, '<section class="sg-group" id="spacing">', '</section>')
       expect(spacing).toContain('<span class="spacing-bar" style="width: var(--space-3)"></span><code>--space-3</code> 1rem')
       // A project component (test/fixture/components/TokenTable.jsx), imported by the doc.
       expect(spacing).toContain('<tr><td><code>--space-4</code></td><td>2rem</td></tr>')
@@ -160,7 +160,7 @@ describe('renderPage', () => {
           dir: path.resolve('/content'),
           sections: [{
             type: 'section',
-            id: 'sg-x',
+            id: 'x',
             title: 'X',
             order: undefined,
             doc: 'Broken <',
@@ -192,23 +192,23 @@ describe('renderPage', () => {
         expect(part).toContain(`id="${id}" list="sg-search-list"`)
       }
       expect(html.match(/<datalist id="sg-search-list">/g)).toHaveLength(1)
-      expect(html).toContain('<option value="With links" data-sg-target="sg-base-headings-with-links"></option>')
+      expect(html).toContain('<option value="With Links" data-sg-target="base-headings-with-links"></option>')
     })
 
     it('lists nav items in nav order, following nav.depth', async () => {
       const tree = await scanContent(FIXTURE)
       const all = searchEntries(tree, resolveOptions({}))
       expect(all.map((entry) => entry.value)).toEqual([
-        'Getting started',
+        'Getting Started',
         'Colors', 'Brand', 'Neutrals',
         'Fonts',
         'Spacing',
         'Guidelines', 'Writing',
-        'Base', 'Entities', 'Headings', 'Sizes', 'With links', 'Lists',
+        'Base', 'Entities', 'Headings', 'Sizes', 'With Links', 'Lists',
         'Components', 'Button styles', 'Alerts',
       ])
       expect(searchEntries(tree, resolveOptions({ nav: { depth: 1 } })).map((entry) => entry.id)).toEqual([
-        'sg-getting-started', 'sg-colors', 'sg-fonts', 'sg-spacing', 'sg-guidelines', 'sg-base', 'sg-components',
+        'getting-started', 'colors', 'fonts', 'spacing', 'guidelines', 'base', 'components',
       ])
     })
 
@@ -228,8 +228,8 @@ describe('renderPage', () => {
       const tree = {
         dir: '',
         sections: [
-          section('sg-forms', 'Forms', [pattern('sg-forms-buttons', 'Buttons', ['Primary', 'Small'])]),
-          section('sg-links', 'Links', [pattern('sg-links-buttons', 'Buttons', ['Primary', 'Large'])]),
+          section('forms', 'Forms', [pattern('forms-buttons', 'Buttons', ['Primary', 'Small'])]),
+          section('links', 'Links', [pattern('links-buttons', 'Buttons', ['Primary', 'Large'])]),
         ],
         warnings: [],
       }

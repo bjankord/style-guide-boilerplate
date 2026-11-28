@@ -117,7 +117,12 @@ A **variant folder** holds one `.html` example and an optional `.md` or `.mdx`
 doc, with any file names (`index.md` reads well for the doc). Its title and
 order come from the folder name. Variant files and folders can sit side by side
 in a pattern, and they sort together. A variant folder with more than one
-`.html` file or doc, or with folders inside it, is skipped with a warning.
+`.html` file or doc, or with folders of examples inside it, is skipped with a
+warning.
+
+A folder with no `.html`, `.md` or `.mdx` file anywhere inside it is left out
+of the guide, so you can keep Sass partials, scripts, images and other assets
+next to your content, like `scss/` or `buttons/assets/`.
 
 Examples always live in a pattern folder, even when there's only one, like
 `06-base/lists/lists.html`. An `.html`, `.md` or `.mdx` file directly in a
@@ -134,7 +139,7 @@ with a warning that suggests where to move it.
 - **`index.md`** (or `index.mdx`) documents its section or pattern folder. It's
   shown under the folder's heading.
 - **Titles come from file and folder names.** `form-buttons` becomes "Form
-  buttons".
+  Buttons".
 - **Ordering:** a number prefix like `01-` sets the order and is removed from
   the title. Everything without one sorts alphabetically, after the numbered
   entries. This applies at every level.
@@ -231,7 +236,7 @@ The guide has a search box in the header, which moves to the top of the
 sidebar on small screens. It suggests every item in the sidebar using the
 browser's native `<datalist>`. Picking a suggestion, or pressing Enter, jumps
 to that item; Enter also accepts part of a title, like "link" for "With
-links". When two items share a title, the suggestion adds its path, like
+Links". When two items share a title, the suggestion adds its path, like
 "Primary (Forms › Buttons)". Search needs JavaScript, so it's hidden without
 it.
 

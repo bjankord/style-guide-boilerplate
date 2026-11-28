@@ -98,7 +98,7 @@ describe('vite build on the fixture', () => {
   })
 
   it('renders examples raw and escapes their source', () => {
-    const article = html.match(/<article class="sg-pattern" id="sg-base-entities">[\s\S]*?<\/article>/)?.[0] ?? ''
+    const article = html.match(/<article class="sg-pattern" id="base-entities">[\s\S]*?<\/article>/)?.[0] ?? ''
     expect(article).toContain('<div class="sg-preview">\n<p>Fish &amp; chips &lt;3</p>\n</div>')
 
     const pre = article.match(/<pre[\s\S]*?<\/pre>/)?.[0] ?? ''
