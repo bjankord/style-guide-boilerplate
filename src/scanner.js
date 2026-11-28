@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
-import matter from 'gray-matter'
+import matter from 'lite-matter'
 
 /**
  * One example: an `.html` file and its sibling doc, or either on its own.
@@ -144,8 +144,7 @@ async function readText(file) {
  * @returns {Promise<{ meta: Record<string, unknown>, body: string }>}
  */
 async function readDoc(file) {
-  // Pass an options object so gray-matter skips its content-keyed cache.
-  const { data, content } = matter(await readText(file), {})
+  const { data, content } = matter(await readText(file))
   return { meta: data, body: content.trim() }
 }
 
