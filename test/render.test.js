@@ -24,7 +24,7 @@ const assets = {
 describe('renderer', () => {
   it('highlights fenced code in Markdown with both themes', async () => {
     const html = await renderer.renderMarkdown('```css\na { color: red }\n```')
-    expect(html).toContain('class="shiki shiki-themes github-light github-dark"')
+    expect(html).toContain('class="shiki shiki-themes github-light-default github-dark-default"')
     expect(html).toContain('--shiki-dark:')
   })
 
