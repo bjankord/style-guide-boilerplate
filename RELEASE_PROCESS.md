@@ -6,7 +6,8 @@
   - Target: main
   - Release title: v4.0.0
 - For release notes: Write your own or click “Generate release notes.”
-- Tick “Set as a pre-release.” Leave “Set as the latest release” unticked.
+- Check “Set as a pre-release.” when doing a release candidate.
+- Check “Set as the latest release” when doing a full release.
 - Click Publish release.
 
 Next
