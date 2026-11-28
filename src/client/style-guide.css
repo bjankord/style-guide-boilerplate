@@ -8,30 +8,18 @@
 ---------------------------------------------------------------------------- */
 
 :root {
-  --sg-accent: #3498db;
   --sg-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --sg-mono-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --sg-sidebar-width: 18rem;
   --sg-header-bg: #000;
   --sg-header-color: #fff;
   --sg-sidebar-bg: #3d3d3d;
-  --sg-sidebar-color: #fff;
   --sg-sidebar-hover-bg: #565656;
-  --sg-border: #ddd;
-  --sg-muted: #6b6b6b;
+  --sg-sidebar-color: #fff;
+  --sg-sidebar-hover-color: #fff;
   --sg-button-bg: #e4e4e4;
   --sg-button-color: #222;
   --sg-code-bg: #fff;
-}
-
-/* Dark mode themes the guide's chrome and code panels. The main area keeps
-   the project's own colors, since that's what the examples are styled for. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sg-sidebar-bg: #1f1f1f;
-    --sg-sidebar-hover-bg: #3d3d3d;
-    --sg-code-bg: #24292e;
-  }
+  --sg-focus-outline-color: #3498db;
 }
 
 /* Layout
@@ -207,7 +195,8 @@
 .sg-nav-list a:hover,
 .sg-nav-list a:focus-visible {
   background: var(--sg-sidebar-hover-bg);
-  border-left-color: var(--sg-accent);
+  border-left-color: #fff;
+  color: var(--sg-sidebar-hover-color);
 }
 
 .sg-nav-group {
@@ -255,7 +244,7 @@
 }
 
 .sg-search-input:focus-visible {
-  outline: 2px solid var(--sg-accent);
+  outline: 2px solid var(--sg-focus-outline-color);
   outline-offset: 2px;
 }
 
@@ -290,7 +279,7 @@
 }
 
 .sg-group-title {
-  border-bottom: 1px solid var(--sg-border);
+  border-bottom: 1px solid #ddd;
   font-size: 2em;
   padding-bottom: 0.2em;
 }
@@ -300,7 +289,6 @@
 }
 
 .sg-variant-title {
-  color: var(--sg-muted);
   font-size: 1.125em;
 }
 
@@ -324,7 +312,6 @@
 }
 
 .sg-doc {
-  border-bottom: 1px solid var(--sg-border);
   margin-bottom: 1.5rem;
 }
 
@@ -357,7 +344,7 @@
 .sg-btn:focus-visible,
 .sg-source-toggle:focus-visible,
 .sg-top-link:focus-visible {
-  outline: 2px solid var(--sg-accent);
+  outline: 2px solid var(--sg-focus-outline-color);
   outline-offset: 2px;
 }
 
@@ -366,7 +353,7 @@
 }
 
 .sg-top-link {
-  color: var(--sg-muted);
+  color: #6b6b6b;
   display: inline-block;
   font-family: var(--sg-font);
   font-size: 0.875rem;
@@ -431,9 +418,9 @@
 .sg-source-code .shiki,
 .sg-doc .shiki {
   background-color: var(--shiki-light-bg, var(--sg-code-bg));
-  border: 1px solid var(--sg-border);
+  border: 1px solid #ddd;
   border-radius: 0.5em;
-  font-family: var(--sg-mono-font);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.875rem;
   line-height: 1.5;
   margin: 0 0 1rem;
@@ -446,7 +433,7 @@
 .sg-source-code .shiki span,
 .sg-doc .shiki,
 .sg-doc .shiki span {
-  color: var(--shiki-light);
+  color: var(--shiki-light, #c4c4c4);
 }
 
 .sg-source-code .shiki code,
