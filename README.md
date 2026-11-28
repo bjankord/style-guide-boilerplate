@@ -1,6 +1,8 @@
 Style Guide Boilerplate
 =======================
 
+[![NPM version](http://img.shields.io/npm/v/@bjankord/style-guide-boilerplate.svg)](https://www.npmjs.com/package/@bjankord/style-guide-boilerplate)
+
 A starting point for crafting living style guides.
 
 Style Guide Boilerplate is a [Vite](https://vite.dev) plugin. It turns a folder
