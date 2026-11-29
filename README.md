@@ -2,6 +2,7 @@ Style Guide Boilerplate
 =======================
 
 [![NPM version](http://img.shields.io/npm/v/@bjankord/style-guide-boilerplate.svg)](https://www.npmjs.com/package/@bjankord/style-guide-boilerplate)
+[![Build Status](https://github.com/bjankord/style-guide-boilerplate/workflows/Test/badge.svg)](https://github.com/bjankord/style-guide-boilerplate/actions?workflow=Test)
 [![Known Vulnerabilities](https://snyk.io/test/github/bjankord/style-guide-boilerplate/badge.svg)](https://snyk.io//test/github/bjankord/style-guide-boilerplate)
 
 A starting point for crafting living style guides.
