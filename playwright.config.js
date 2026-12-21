@@ -1,6 +1,6 @@
-import { defineConfig, devices } from '@playwright/test'
+import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 5181
+const PORT = 5181;
 
 export default defineConfig({
   testDir: 'test/e2e',
@@ -18,4 +18,4 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
   },
-})
+});

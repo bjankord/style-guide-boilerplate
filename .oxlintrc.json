@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "node", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "env": {
+    "builtin": true,
+    "node": true,
+    "es2024": true
+  },
+  "rules": {
+    "unicorn/consistent-function-scoping": "off",
+    "unicorn/no-array-sort": "off",
+    "eslint/no-underscore-dangle": "off",
+    "oxc/no-async-endpoint-handlers": "off",
+    "import/no-named-as-default": "off"
+  },
+  "ignorePatterns": ["types/**", "test/fixture/dist/**"],
+  "overrides": [
+    {
+      "files": ["src/client/**/*.js", "test/fixture/scripts/**/*.js"],
+      "env": {
+        "browser": true
+      }
+    }
+  ]
+}

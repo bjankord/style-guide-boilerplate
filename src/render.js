@@ -1,5 +1,5 @@
-import path from 'node:path'
-import { escapeHtml } from './markdown.js'
+import path from 'node:path';
+import { escapeHtml } from './markdown.js';
 
 /** @typedef {import('./scanner.js').ContentTree} ContentTree */
 /** @typedef {import('./scanner.js').Section} Section */
@@ -17,7 +17,7 @@ import { escapeHtml } from './markdown.js'
  */
 
 /** Marks where the guide's stylesheet goes in a production build. */
-export const STYLE_PLACEHOLDER = '<!--style-guide:style-->'
+export const STYLE_PLACEHOLDER = '<!--style-guide:style-->';
 
 /**
  * @param {string} id
@@ -26,10 +26,10 @@ export const STYLE_PLACEHOLDER = '<!--style-guide:style-->'
  * @param {string} [className]
  */
 const navItem = (id, title, children = '', className = '') =>
-  `<li${className ? ` class="${className}"` : ''}><a href="#${id}">${escapeHtml(title)}</a>${children}</li>`
+  `<li${className ? ` class="${className}"` : ''}><a href="#${id}">${escapeHtml(title)}</a>${children}</li>`;
 
 /** @param {string[]} items */
-const navList = (items) => (items.length ? `<ul class="sg-nav-list">${items.join('')}</ul>` : '')
+const navList = (items) => (items.length ? `<ul class="sg-nav-list">${items.join('')}</ul>` : '');
 
 /**
  * @param {Pattern} pattern
@@ -39,8 +39,8 @@ function renderNavPattern(pattern, depth) {
   const variants =
     depth >= 3 && pattern.variants.length > 1
       ? navList(pattern.variants.map((variant) => navItem(variant.id, variant.title)))
-      : ''
-  return navItem(pattern.id, pattern.title, variants)
+      : '';
+  return navItem(pattern.id, pattern.title, variants);
 }
 
 /**
@@ -48,20 +48,22 @@ function renderNavPattern(pattern, depth) {
  * @param {ResolvedOptions} options
  */
 function renderNav(tree, options) {
-  const { depth } = options.nav
+  const { depth } = options.nav;
   return navList(
     tree.sections.map((section) =>
       navItem(
         section.id,
         section.title,
-        depth >= 2 ? navList(section.patterns.map((pattern) => renderNavPattern(pattern, depth))) : '',
+        depth >= 2
+          ? navList(section.patterns.map((pattern) => renderNavPattern(pattern, depth)))
+          : '',
         'sg-nav-group',
       ),
     ),
-  )
+  );
 }
 
-const SEARCH_LIST_ID = 'sg-search-list'
+const SEARCH_LIST_ID = 'sg-search-list';
 
 /**
  * The search options: every nav item, in nav order. A title shared by several
@@ -73,28 +75,28 @@ const SEARCH_LIST_ID = 'sg-search-list'
  * @returns {Array<{ id: string, value: string }>}
  */
 export function searchEntries(tree, options) {
-  const { depth } = options.nav
+  const { depth } = options.nav;
   /** @type {Array<{ id: string, title: string, path: string[] }>} */
-  const items = []
+  const items = [];
   for (const section of tree.sections) {
-    items.push({ id: section.id, title: section.title, path: [] })
-    if (depth < 2) continue
+    items.push({ id: section.id, title: section.title, path: [] });
+    if (depth < 2) continue;
     for (const pattern of section.patterns) {
-      items.push({ id: pattern.id, title: pattern.title, path: [section.title] })
-      if (depth < 3 || pattern.variants.length < 2) continue
+      items.push({ id: pattern.id, title: pattern.title, path: [section.title] });
+      if (depth < 3 || pattern.variants.length < 2) continue;
       for (const variant of pattern.variants) {
-        items.push({ id: variant.id, title: variant.title, path: [section.title, pattern.title] })
+        items.push({ id: variant.id, title: variant.title, path: [section.title, pattern.title] });
       }
     }
   }
 
   /** @type {Map<string, number>} */
-  const counts = new Map()
-  for (const { title } of items) counts.set(title, (counts.get(title) ?? 0) + 1)
-  return items.map(({ id, title, path }) => ({
+  const counts = new Map();
+  for (const { title } of items) counts.set(title, (counts.get(title) ?? 0) + 1);
+  return items.map(({ id, title, path: trail }) => ({
     id,
-    value: path.length && (counts.get(title) ?? 0) > 1 ? `${title} (${path.join(' › ')})` : title,
-  }))
+    value: trail.length && (counts.get(title) ?? 0) > 1 ? `${title} (${trail.join(' › ')})` : title,
+  }));
 }
 
 /**
@@ -105,8 +107,8 @@ export function searchEntries(tree, options) {
 function renderSearchList(entries) {
   const optionTags = entries.map(
     ({ id, value }) => `<option value="${escapeHtml(value)}" data-sg-target="${id}"></option>`,
-  )
-  return `<datalist id="${SEARCH_LIST_ID}">\n${optionTags.join('\n')}\n</datalist>`
+  );
+  return `<datalist id="${SEARCH_LIST_ID}">\n${optionTags.join('\n')}\n</datalist>`;
 }
 
 /**
@@ -116,14 +118,14 @@ function renderSearchList(entries) {
  * @param {'header' | 'sidebar'} place
  */
 function renderSearch(place) {
-  const id = `sg-search-${place}`
+  const id = `sg-search-${place}`;
   return `<form class="sg-search sg-search--${place}" role="search" data-sg-search hidden>
 <label class="sg-visually-hidden" for="${id}">Search the style guide</label>
 <input class="sg-search-input" type="search" id="${id}" list="${SEARCH_LIST_ID}" placeholder="Search" autocomplete="off">
-</form>`
+</form>`;
 }
 
-const BACK_TO_TOP = '<a class="sg-top-link" href="#sg-top">Back to top</a>'
+const BACK_TO_TOP = '<a class="sg-top-link" href="#sg-top">Back to top</a>';
 
 /**
  * @typedef {object} RenderContext
@@ -138,14 +140,14 @@ const BACK_TO_TOP = '<a class="sg-top-link" href="#sg-top">Back to top</a>'
  * @param {RenderContext} ctx
  */
 async function renderDoc(node, ctx) {
-  if (!node.doc || !node.docFile) return ''
+  if (!node.doc || !node.docFile) return '';
   const html = node.docFile.toLowerCase().endsWith('.mdx')
     ? await ctx.renderer.renderMdx(
         node.docFile,
         path.relative(ctx.dir, node.docFile).replaceAll(path.sep, '/'),
       )
-    : await ctx.renderer.renderMarkdown(node.doc)
-  return `<div class="sg-doc">${html}</div>`
+    : await ctx.renderer.renderMarkdown(node.doc);
+  return `<div class="sg-doc">${html}</div>`;
 }
 
 /**
@@ -155,7 +157,7 @@ async function renderDoc(node, ctx) {
  * @param {RenderContext} ctx
  */
 async function renderVariantBody(variant, ctx) {
-  const parts = [await renderDoc(variant, ctx)]
+  const parts = [await renderDoc(variant, ctx)];
   if (variant.html !== null) {
     parts.push(
       `<div class="sg-preview">
@@ -168,9 +170,9 @@ ${variant.html}
       await ctx.renderer.highlight(variant.html, 'html'),
       '</div>',
       '</details>',
-    )
+    );
   }
-  return parts.filter(Boolean).join('\n')
+  return parts.filter(Boolean).join('\n');
 }
 
 /**
@@ -184,10 +186,10 @@ async function renderPattern(pattern, ctx) {
   const parts = [
     `<h3 class="sg-title sg-pattern-title">${escapeHtml(pattern.title)}</h3>`,
     await renderDoc(pattern, ctx),
-  ]
+  ];
 
   if (pattern.variants.length === 1) {
-    parts.push(await renderVariantBody(pattern.variants[0], ctx))
+    parts.push(await renderVariantBody(pattern.variants[0], ctx));
   } else {
     for (const variant of pattern.variants) {
       parts.push(
@@ -195,14 +197,14 @@ async function renderPattern(pattern, ctx) {
         `<h4 class="sg-title sg-variant-title">${escapeHtml(variant.title)}</h4>`,
         await renderVariantBody(variant, ctx),
         '</div>',
-      )
+      );
     }
   }
 
-  parts.push(BACK_TO_TOP)
+  parts.push(BACK_TO_TOP);
   return `<article class="sg-pattern" id="${pattern.id}">
 ${parts.filter(Boolean).join('\n')}
-</article>`
+</article>`;
 }
 
 /**
@@ -213,11 +215,11 @@ async function renderSection(section, ctx) {
   const parts = [
     `<h2 class="sg-title sg-group-title">${escapeHtml(section.title)}</h2>`,
     await renderDoc(section, ctx),
-  ]
-  for (const pattern of section.patterns) parts.push(await renderPattern(pattern, ctx))
+  ];
+  for (const pattern of section.patterns) parts.push(await renderPattern(pattern, ctx));
   return `<section class="sg-group" id="${section.id}">
 ${parts.filter(Boolean).join('\n')}
-</section>`
+</section>`;
 }
 
 /**
@@ -230,19 +232,17 @@ ${parts.filter(Boolean).join('\n')}
  * @returns {Promise<string>}
  */
 export async function renderPage(tree, options, assets, renderer) {
-  const title = escapeHtml(options.title)
+  const title = escapeHtml(options.title);
   /** @type {string[]} */
-  const main = []
+  const main = [];
 
-  const ctx = { renderer, dir: tree.dir }
-  for (const section of tree.sections) main.push(await renderSection(section, ctx))
+  const ctx = { renderer, dir: tree.dir };
+  for (const section of tree.sections) main.push(await renderSection(section, ctx));
 
   const styleLinks = assets.urlStyles.map(
     (href) => `<link rel="stylesheet" href="${escapeHtml(href)}">`,
-  )
-  const scriptTags = assets.urlScripts.map(
-    (src) => `<script src="${escapeHtml(src)}"></script>`,
-  )
+  );
+  const scriptTags = assets.urlScripts.map((src) => `<script src="${escapeHtml(src)}"></script>`);
 
   return `<!doctype html>
 <html lang="en">
@@ -277,5 +277,5 @@ ${main.join('\n')}
 ${scriptTags.join('\n')}
 </body>
 </html>
-`
+`;
 }

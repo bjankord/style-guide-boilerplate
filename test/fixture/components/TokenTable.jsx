@@ -12,11 +12,13 @@ export function TokenTable({ tokens }) {
       <tbody>
         {Object.entries(tokens).map(([name, value]) => (
           <tr>
-            <td><code>--{name}</code></td>
+            <td>
+              <code>--{name}</code>
+            </td>
             <td>{value}</td>
           </tr>
         ))}
       </tbody>
     </table>
-  )
+  );
 }

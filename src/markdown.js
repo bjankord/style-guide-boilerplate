@@ -1,12 +1,17 @@
-import MarkdownIt from 'markdown-it'
-import { bundledLanguages, createHighlighter } from 'shiki'
-import { renderToString } from './jsx-runtime.js'
+import MarkdownIt from 'markdown-it';
+import { bundledLanguages, createHighlighter } from 'shiki';
+import { renderToString } from './jsx-runtime.js';
 
 /** Shiki themes for light and dark mode, shared with MDX. */
-export const THEMES = { light: 'github-light-default', dark: 'github-dark-default' }
+export const THEMES = { light: 'github-light-default', dark: 'github-dark-default' };
 
 /** Language aliases that aren't Shiki ids. */
-const ALIASES = /** @type {Record<string, string>} */ ({ htm: 'html', markup: 'html', sh: 'bash', shell: 'bash' })
+const ALIASES = /** @type {Record<string, string>} */ ({
+  htm: 'html',
+  markup: 'html',
+  sh: 'bash',
+  shell: 'bash',
+});
 
 /**
  * @typedef {object} Renderer
@@ -24,7 +29,7 @@ export function escapeHtml(value) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/"/g, '&quot;');
 }
 
 /**
@@ -42,33 +47,33 @@ export function escapeHtml(value) {
  */
 export function createRenderer({ loadMdx, onError } = {}) {
   /** @type {Promise<import('shiki').Highlighter> | undefined} */
-  let highlighterPromise
+  let highlighterPromise;
 
   const getHighlighter = () => {
     highlighterPromise ??= createHighlighter({
       themes: Object.values(THEMES),
       langs: ['html'],
-    })
-    return highlighterPromise
-  }
+    });
+    return highlighterPromise;
+  };
 
   /** @param {string | undefined} lang */
   const toShikiLang = (lang) => {
-    const name = (lang ?? '').trim().toLowerCase()
-    const id = ALIASES[name] ?? name
-    return id in bundledLanguages ? id : null
-  }
+    const name = (lang ?? '').trim().toLowerCase();
+    const id = ALIASES[name] ?? name;
+    return id in bundledLanguages ? id : null;
+  };
 
   /** @param {Array<string | undefined>} langs */
   const loadLanguages = async (langs) => {
-    const highlighter = await getHighlighter()
-    const loaded = new Set(highlighter.getLoadedLanguages())
+    const highlighter = await getHighlighter();
+    const loaded = new Set(highlighter.getLoadedLanguages());
     const missing = [...new Set(langs.map(toShikiLang))].filter(
       (id) => id !== null && !loaded.has(id),
-    )
-    if (missing.length) await highlighter.loadLanguage(.../** @type {any[]} */ (missing))
-    return highlighter
-  }
+    );
+    if (missing.length) await highlighter.loadLanguage(.../** @type {any[]} */ (missing));
+    return highlighter;
+  };
 
   /**
    * @param {import('shiki').Highlighter} highlighter
@@ -80,39 +85,41 @@ export function createRenderer({ loadMdx, onError } = {}) {
       lang: toShikiLang(lang) ?? 'text',
       themes: THEMES,
       defaultColor: false,
-    })
+    });
 
-  const md = new MarkdownIt({ html: true, linkify: true })
+  const md = new MarkdownIt({ html: true, linkify: true });
 
   return {
     async highlight(code, lang = 'html') {
-      const highlighter = await loadLanguages([lang])
-      return highlightSync(highlighter, code, lang)
+      const highlighter = await loadLanguages([lang]);
+      return highlightSync(highlighter, code, lang);
     },
 
     async renderMarkdown(markdown) {
-      const env = {}
-      const tokens = md.parse(markdown, env)
+      const env = {};
+      const tokens = md.parse(markdown, env);
       const langs = tokens
         .filter((token) => token.type === 'fence')
-        .map((token) => token.info.trim().split(/\s+/)[0])
-      const highlighter = await loadLanguages(langs)
+        .map((token) => token.info.trim().split(/\s+/)[0]);
+      const highlighter = await loadLanguages(langs);
 
       // markdown-it uses the returned string as-is when it starts with `<pre`.
-      md.set({ highlight: (code, lang) => highlightSync(highlighter, code.replace(/\n$/, ''), lang) })
-      return md.renderer.render(tokens, md.options, env)
+      md.set({
+        highlight: (code, lang) => highlightSync(highlighter, code.replace(/\n$/, ''), lang),
+      });
+      return md.renderer.render(tokens, md.options, env);
     },
 
     async renderMdx(file, name) {
       try {
-        if (!loadMdx) throw new Error('MDX docs need an MDX loader.')
-        const Doc = await loadMdx(file)
-        return renderToString(Doc({}))
+        if (!loadMdx) throw new Error('MDX docs need an MDX loader.');
+        const Doc = await loadMdx(file);
+        return renderToString(Doc({}));
       } catch (error) {
-        const message = `MDX error in ${name}: ${/** @type {Error} */ (error).message}`
-        onError?.(message)
-        return `<pre class="sg-error">${escapeHtml(message)}</pre>`
+        const message = `MDX error in ${name}: ${/** @type {Error} */ (error).message}`;
+        onError?.(message);
+        return `<pre class="sg-error">${escapeHtml(message)}</pre>`;
       }
     },
-  }
+  };
 }
