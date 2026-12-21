@@ -59,19 +59,21 @@
     "release:major": "npm test && npm version major -m \"Released version %s\" && npm publish --access=public && git push --follow-tags",
     "release:minor": "npm test && npm version minor -m \"Released version %s\" && npm publish --access=public && git push --follow-tags",
     "release:patch": "npm test && npm version patch -m \"Released version %s\" && npm publish --access=public && git push --follow-tags",
-    "prepare": "husky"
+    "prepare": "husky",
+    "security:audit": "audit-ci --config audit-ci.jsonc"
   },
   "dependencies": {
     "@mdx-js/mdx": "^3.1.1",
     "@shikijs/rehype": "^4.5.0",
     "lite-matter": "^0.1.2",
-    "markdown-it": "^15.0.2",
+    "markdown-it": "^15.2.0",
     "remark-frontmatter": "^5.0.0",
     "shiki": "^4.5.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.5",
+    "audit-ci": "^8.1.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "oxfmt": "^0.83.0",

@@ -1,0 +1,8 @@
+{
+  "package-manager": "npm",
+  "allowlist": [],
+  "critical": true,
+  "high": true,
+  "registry": "https://registry.npmjs.org",
+  "report-type": "summary"
+}

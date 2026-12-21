@@ -1,3 +1,4 @@
+npm run security:audit
 npx lint-staged
 npm run typecheck
 npm test
