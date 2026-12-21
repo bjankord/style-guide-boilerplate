@@ -189,7 +189,9 @@
   display: block;
   padding: 0.35em 0.5em;
   text-decoration: none;
-  transition: background-color 0.15s ease-in, border-color 0.15s ease-in;
+  transition:
+    background-color 0.15s ease-in,
+    border-color 0.15s ease-in;
 }
 
 .sg-nav-list a:hover,

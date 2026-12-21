@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "sortPackageJson": true,
+  "ignorePatterns": [
+    "package-lock.json",
+    "types/**",
+    "test/__snapshots__/**",
+    "test/fixture/style-guide/**",
+    "**/*.md",
+    "**/*.mdx"
+  ],
+  "overrides": [
+    {
+      "files": ["*.css"],
+      "options": {
+        "singleQuote": false
+      }
+    }
+  ]
+}

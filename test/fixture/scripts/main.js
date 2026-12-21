@@ -1,1 +1,1 @@
-document.documentElement.dataset.projectScript = 'loaded'
+document.documentElement.dataset.projectScript = 'loaded';

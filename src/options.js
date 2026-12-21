@@ -29,7 +29,7 @@
 
 /** @param {string} value */
 export function isUrl(value) {
-  return /^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(value) || value.startsWith('data:')
+  return /^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(value) || value.startsWith('data:');
 }
 
 /**
@@ -37,8 +37,8 @@ export function isUrl(value) {
  * @returns {string}
  */
 export function normalizePath(value) {
-  const trimmed = value.trim().replace(/^\/+|\/+$/g, '')
-  return trimmed ? `/${trimmed}/` : '/'
+  const trimmed = value.trim().replace(/^\/+|\/+$/g, '');
+  return trimmed ? `/${trimmed}/` : '/';
 }
 
 /**
@@ -46,9 +46,9 @@ export function normalizePath(value) {
  * @returns {1 | 2 | 3}
  */
 function resolveDepth(depth) {
-  if (depth === undefined) return 3
-  if (depth === 1 || depth === 2 || depth === 3) return depth
-  throw new TypeError(`[style-guide] nav.depth must be 1, 2 or 3, not ${JSON.stringify(depth)}.`)
+  if (depth === undefined) return 3;
+  if (depth === 1 || depth === 2 || depth === 3) return depth;
+  throw new TypeError(`[style-guide] nav.depth must be 1, 2 or 3, not ${JSON.stringify(depth)}.`);
 }
 
 /**
@@ -64,5 +64,5 @@ export function resolveOptions(options = {}) {
     path: normalizePath(options.path ?? '/'),
     build: options.build ?? true,
     nav: { depth: resolveDepth(options.nav?.depth) },
-  }
+  };
 }
