@@ -3,11 +3,11 @@
   "version": "4.0.0-rc.2",
   "description": "A Vite plugin for crafting living style guides from HTML examples and Markdown docs.",
   "keywords": [
-    "style-guide-boilerplate",
     "boilerplate",
     "living-style-guide",
     "pattern-library",
     "style-guide",
+    "style-guide-boilerplate",
     "styleguide",
     "vite-plugin"
   ],
@@ -58,7 +58,8 @@
     "prepack": "npm run build:types",
     "release:major": "npm test && npm version major -m \"Released version %s\" && npm publish --access=public && git push --follow-tags",
     "release:minor": "npm test && npm version minor -m \"Released version %s\" && npm publish --access=public && git push --follow-tags",
-    "release:patch": "npm test && npm version patch -m \"Released version %s\" && npm publish --access=public && git push --follow-tags"
+    "release:patch": "npm test && npm version patch -m \"Released version %s\" && npm publish --access=public && git push --follow-tags",
+    "prepare": "husky"
   },
   "dependencies": {
     "@mdx-js/mdx": "^3.1.1",
@@ -71,6 +72,8 @@
   "devDependencies": {
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "typescript": "^7.0.2",
