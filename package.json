@@ -1,6 +1,6 @@
 {
   "name": "@bjankord/style-guide-boilerplate",
-  "version": "4.0.0-rc.4",
+  "version": "4.0.0",
   "description": "A Vite plugin for crafting living style guides from HTML examples and Markdown docs.",
   "keywords": [
     "boilerplate",
