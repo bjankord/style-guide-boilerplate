@@ -12,6 +12,8 @@ of HTML examples and Markdown docs, styled by your project's real CSS, into a
 browsable style guide. In development you edit, save and see it. `vite build`
 gives you a fully static site you can host anywhere.
 
+Check out [a working demo of style-guide-boilerplate here](https://github.com/bjankord/style-guide-boilerplate-demo).
+
 If you are looking for a more fully-featured component documentation tool, check out
 [Storybook](https://storybook.js.org).
 
