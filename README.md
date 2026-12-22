@@ -259,29 +259,6 @@ served at `/style-guide/` in development, under your app's `base`. By default
   page, and so does editing a file an MDX doc imports, like a token `.json`.
 - Changes to the plugin options in `vite.config.js` restart the dev server.
 
-## Theming
-
-The guide's own CSS is a separate file, and every selector uses the `sg-`
-prefix, so your CSS stays in charge of the examples. Set `title` in the
-options, and override these custom properties in one of your `styles`:
-
-```css
-:root {
-  --sg-accent: #e67e22;
-  --sg-font: "Inter", system-ui, sans-serif;
-  --sg-mono-font: "JetBrains Mono", monospace;
-  --sg-sidebar-width: 20rem;
-  --sg-header-bg: #111;
-  --sg-header-color: #fff;
-  --sg-sidebar-bg: #2b2b2b;
-  --sg-sidebar-color: #fff;
-}
-```
-
-The header, sidebar and code panels follow the visitor's light or dark mode.
-The main area keeps your project's colors, since your examples are styled for
-them.
-
 ## Migrating from v3
 
 1. Install the plugin and add it to `vite.config.js` (see [Getting started](#getting-started)).
@@ -322,9 +299,8 @@ Please take a moment to review the [guidelines for contributing](CONTRIBUTING.md
 
 - [Bug reports](CONTRIBUTING.md#bugs)
 - [Feature requests](CONTRIBUTING.md#features)
-- [Pull requests](CONTRIBUTING.md#pull-requests)
 
-To work on the plugin itself:
+## Vite Plugin Development
 
 ```bash
 npm install
